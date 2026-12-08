@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
   <!--
     Private visitor statistics for naomishimberg.github.io, read live from GoatCounter.
@@ -21,10 +21,10 @@
     does not count as a visit.
   -->
   <style>
-    .st-label { font-size: 13px; color: var(--muted); margin-bottom: 2px; }
+    .st-label { font-size: 14px; color: var(--muted); margin-bottom: 2px; }
     .st-big { font-size: 44px; font-weight: 600; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
-    .st-change { font-size: 13px; color: var(--muted); margin-top: 4px; min-height: 19.5px; }
-    .st-change .up { color: var(--green); font-weight: 600; }
+    .st-change { font-size: 14px; color: var(--muted); margin-top: 4px; min-height: 19.5px; }
+    .st-change .up { color: var(--accent); font-weight: 600; }
     .st-summary { margin: 0 0 22px; }
     .st-minis { display: flex; gap: 28px; margin: 0 0 22px; }
     .st-mini-num { font-size: 20px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -32,22 +32,22 @@
     .st-periods a[aria-current="true"] { color: var(--ink); font-weight: 600; pointer-events: none; }
     .st-linkbtn {
       padding: 0; border: 0; background: none; cursor: pointer;
-      font: inherit; color: var(--green);
+      font: inherit; color: var(--accent);
     }
     .st-linkbtn:hover { text-decoration: underline; }
-    .st-linkbtn:focus-visible { outline: 1px dotted var(--green); outline-offset: 2px; }
+    .st-linkbtn:focus-visible { outline: 1px dotted var(--accent); outline-offset: 2px; }
     .st-updated { font-size: 12px; color: #888; }
 
     .st-chart { position: relative; margin: 0 0 8px; }
     .st-chart svg { display: block; width: 100%; overflow: visible; }
-    .st-chart .bar { fill: var(--green); }
-    .st-chart .bar.dim { fill: #c8d6cc; }
+    .st-chart .bar { fill: var(--accent); }
+    .st-chart .bar.dim { fill: #d2dad4; }
     .st-chart .hit { fill: transparent; cursor: default; }
     .st-chart .grid { stroke: #ececec; stroke-width: 1; }
     .st-chart .axis { fill: #888; font-size: 11px; font-family: inherit; }
     .st-tip {
       position: absolute; top: 0; pointer-events: none; white-space: nowrap;
-      background: #fff; border: 1px solid #c8d6cc; padding: 4px 8px;
+      background: #fff; border: 1px solid #d2dad4; padding: 4px 8px;
       font-size: 12.5px; color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
     .st-tip b { color: var(--ink); font-weight: 600; }
@@ -56,12 +56,12 @@
     .st-row { margin: 0 0 12px; }
     .st-row-top { display: flex; align-items: baseline; gap: 12px; }
     .st-row-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
-    .st-row-name.title { color: var(--green); font-weight: 600; }
+    .st-row-name.title { color: var(--accent); font-weight: 600; }
     .st-row-count { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
     .st-row-sub { font-size: 12.5px; color: #888; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .st-track { height: 3px; background: #edf2ee; margin-top: 4px; }
-    .st-fill { display: block; height: 3px; background: var(--green); }
-    .st-empty { color: #888; font-size: 13.5px; }
+    .st-fill { display: block; height: 3px; background: var(--accent); }
+    .st-empty { color: #888; font-size: 14.5px; }
 
     .st-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
     @media screen and (max-width: 600px) { .st-cols { grid-template-columns: 1fr; } }
@@ -71,18 +71,18 @@
     .st-form { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
     .st-form input {
       flex: 1; min-width: 220px; font: inherit; padding: 6px 8px;
-      border: 1px solid #c8d6cc; border-radius: 3px; color: var(--ink);
+      border: 1px solid #d2dad4; border-radius: 3px; color: var(--ink);
     }
-    .st-form input:focus { outline: none; border-color: var(--green); }
+    .st-form input:focus { outline: none; border-color: var(--accent); }
     .st-form button {
       font: inherit; font-weight: 600; padding: 6px 14px; cursor: pointer;
-      background: var(--green); color: #fff; border: 0; border-radius: 3px;
+      background: var(--accent); color: #fff; border: 0; border-radius: 3px;
     }
     .st-form button:hover { background: #17402a; }
-    .st-note { font-size: 13px; color: #888; }
+    .st-note { font-size: 14px; color: #888; }
     .st-error {
       border-left: 2px solid #b5523b; padding-left: 10px; margin: 0 0 20px;
-      font-size: 13.5px; color: var(--text);
+      font-size: 14.5px; color: var(--text);
     }
     [hidden] { display: none !important; }
   </style>

@@ -1,8 +1,7 @@
-/* Layout follows allanhsiao.com: profile column on the left, papers on the right.
-   Font: Open Sans, a close cousin of the Noto Sans used on zanekashner.com. */
+/* Layout follows allanhsiao.com: profile column on the left, papers on the right. */
 
 :root {
-  --green: #1e5130;   /* forest green; a little lighter and warmer than zanekashner.com's #014226 */
+  --accent: #4d6a53;  /* sage green */
   --ink: #222;
   --text: #333;
   --muted: #555;
@@ -21,28 +20,28 @@ section { width: 690px; float: right; padding-bottom: 50px; }
 img { max-width: 100%; }
 
 body {
-  background-color: #fff;
+  background-color: #fdfbf6;   /* warm off-white, like paper */
   color: var(--text);
   padding: 50px;
   margin: 0;
-  font: 14px/1.5 "Open Sans", "Noto Sans", Helvetica, Arial, sans-serif;
+  font: 15px/1.5 "Source Sans 3", Helvetica, Arial, sans-serif;
   font-weight: 400;
 }
 
 h1, h2, h3 { margin: 0 0 20px; line-height: 1.1; }
-h1 { color: var(--ink); font-size: 26px; font-weight: 700; }
-h3 { color: var(--text); font-size: 16px; font-weight: 700; margin-top: 28px; }
+h1 { color: var(--ink); font-family: "Newsreader", Georgia, serif; font-size: 32px; font-weight: 600; }
+h3 { color: var(--text); font-family: "Newsreader", Georgia, serif; font-size: 21px; font-weight: 600; margin-top: 28px; }
 section > h3:first-child { margin-top: 0; }
 
 p { color: var(--text); margin: 0 0 20px; }
 section p { color: var(--muted); }
 section p.intro { color: var(--text); }
 
-a { color: var(--green); text-decoration: none; }
+a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-/* Paper titles are green and semi-bold whether or not they link anywhere. */
-.title { color: var(--green); font-weight: 600; }
+/* Paper titles are sage and semi-bold whether or not they link anywhere. */
+.title { color: var(--accent); font-weight: 600; }
 
 /* Coauthor names link out but stay grey like the rest of the "with ..." line. */
 .meta a { color: inherit; }
@@ -55,25 +54,25 @@ a:hover { text-decoration: underline; }
 .toggle, .action {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 0; border: 0; background: none; cursor: pointer;
-  font: inherit; font-size: 13px; color: var(--muted); text-decoration: none;
+  font: inherit; font-size: 14px; color: var(--muted); text-decoration: none;
 }
 .toggle::before {
   content: ""; width: 4px; height: 4px; flex: none;
-  border-right: 1.5px solid var(--green); border-bottom: 1.5px solid var(--green);
+  border-right: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent);
   transform: rotate(-45deg);          /* points right */
   transition: transform 0.15s ease;
 }
 .toggle[aria-expanded="true"]::before { transform: translateY(-1px) rotate(45deg); }   /* points down when open */
-.toggle:hover, .toggle[aria-expanded="true"] { color: var(--green); }
-.action { color: var(--green); }
+.toggle:hover, .toggle[aria-expanded="true"] { color: var(--accent); }
+.action { color: var(--accent); }
 .action:hover { text-decoration: underline; }
-.toggle:focus-visible, .action:focus-visible { outline: 1px dotted var(--green); outline-offset: 2px; }
+.toggle:focus-visible, .action:focus-visible { outline: 1px dotted var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .toggle::before { transition: none; } }
 
 .panel {
   margin-top: 8px; padding-left: 10px;
-  border-left: 2px solid #c8d6cc;
-  font-size: 13.5px; color: var(--text);
+  border-left: 2px solid #d2dad4;
+  font-size: 14.5px; color: var(--text);
 }
 
 .photo {
@@ -88,7 +87,7 @@ a:hover { text-decoration: underline; }
 
 .affiliation { margin-bottom: 16px; }
 
-.links { font-size: 13px; }
+.links { font-size: 14px; }
 .links .sep { color: var(--ink); margin: 0 2px; }
 
 .tag { white-space: nowrap; }
